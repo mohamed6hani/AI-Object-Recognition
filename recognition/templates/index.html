@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Recognition</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Object Recognition</h1>
+        <label id="drop" for="file">Choose a picture, or drop one here
+            <input type="file" id="file" accept="image/*">
+        </label>
+    </header>
+    <p id="status" role="status">Your picture is only read by the program on this computer. It is not saved.</p>
+    <main hidden>
+        <div id="picture"><img alt="Your picture"></div>
+        <aside>
+            <p id="count" role="status"></p>
+            <label for="sure">Show objects at least <output id="percent">60</output>% certain</label>
+            <input type="range" id="sure" min="{{ lowest }}" max="99" value="60">
+            <ul id="list"></ul>
+        </aside>
+    </main>
+</body>
+</html>
